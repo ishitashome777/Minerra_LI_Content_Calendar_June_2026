@@ -1,0 +1,481 @@
+
+<h2 class="sr-only">Minerra LinkedIn Content Calendar — June 2026, 8 posts with copy and captions</h2>
+<style>
+:root { --teal-50:#E1F5EE; --teal-100:#9FE1CB; --teal-200:#5DCAA5; --teal-600:#0F6E56; --teal-800:#085041; --blue-50:#E6F1FB; --blue-100:#B5D4F4; --blue-600:#185FA5; --blue-800:#0C447C; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.wrapper { padding: 1.5rem 0; }
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; border-bottom: 0.5px solid var(--color-border-tertiary); padding-bottom: 1rem; }
+.header-left h1 { font-size: 18px; font-weight: 500; color: var(--color-text-primary); }
+.header-left p { font-size: 13px; color: var(--color-text-secondary); margin-top: 2px; }
+.legend { display: flex; gap: 16px; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-text-secondary); }
+.dot-edu { width: 8px; height: 8px; border-radius: 50%; background: var(--teal-200); }
+.dot-promo { width: 8px; height: 8px; border-radius: 50%; background: var(--blue-600); }
+.posts-grid { display: flex; flex-direction: column; gap: 12px; }
+.post-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; transition: border-color 0.15s; }
+.post-card:hover { border-color: var(--color-border-secondary); }
+.post-header { display: flex; align-items: center; gap: 12px; padding: 12px 16px; cursor: pointer; user-select: none; }
+.post-date-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 48px; height: 48px; border-radius: var(--border-radius-md); background: var(--color-background-secondary); }
+.post-date-badge .day { font-size: 18px; font-weight: 500; color: var(--color-text-primary); line-height: 1; }
+.post-date-badge .dow { font-size: 10px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+.post-meta { flex: 1; }
+.post-type-row { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+.tag { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 20px; }
+.tag-edu { background: var(--teal-50); color: var(--teal-600); }
+.tag-promo { background: var(--blue-50); color: var(--blue-600); }
+.tag-format { background: var(--color-background-secondary); color: var(--color-text-secondary); }
+.post-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+.post-audience { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.chevron { font-size: 16px; color: var(--color-text-secondary); transition: transform 0.2s; }
+.chevron.open { transform: rotate(180deg); }
+.post-body { border-top: 0.5px solid var(--color-border-tertiary); display: none; }
+.post-body.open { display: block; }
+.body-inner { padding: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.body-inner.full { grid-template-columns: 1fr; }
+.section-label { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px; }
+.copy-box { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 14px; font-size: 13px; line-height: 1.7; color: var(--color-text-primary); white-space: pre-wrap; position: relative; }
+.copy-box.caption-box { font-size: 13px; }
+.slide-block { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 14px; margin-bottom: 6px; font-size: 13px; color: var(--color-text-primary); line-height: 1.5; }
+.slide-block .slide-num { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 2px; }
+.copy-btn { position: absolute; top: 8px; right: 8px; font-size: 12px; color: var(--color-text-secondary); cursor: pointer; padding: 3px 8px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-tertiary); background: var(--color-background-primary); }
+.copy-btn:hover { background: var(--color-background-secondary); }
+.hashtags { font-size: 12px; color: var(--blue-600); line-height: 1.8; }
+.divider { height: 0.5px; background: var(--color-border-tertiary); margin: 0 16px; }
+</style>
+<div class="wrapper">
+  <div class="header">
+    <div class="header-left">
+      <h1>Minerra LinkedIn — June content calendar</h1>
+      <p>8 posts · Mondays (educational carousel) · Fridays (promotional static)</p>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="dot-edu"></div>Educational</div>
+      <div class="legend-item"><div class="dot-promo"></div>Promotional</div>
+    </div>
+  </div>
+  <div class="posts-grid" id="postsGrid"></div>
+</div>
+<script>
+const posts = [
+  {
+    date: "1",
+    dow: "Mon",
+    type: "edu",
+    format: "Carousel",
+    title: "The hidden cost of fragmented obesity care",
+    audience: "Employers · Brokers",
+    slides: [
+      { num: "Slide 1", text: "The hidden cost of fragmented obesity care\n\nYour employees may have coverage. But do they have a plan?" },
+      { num: "Slide 2", text: "Fragmented care looks like this:\n• A PCP who refers out but never follows up\n• A GLP-1 prescription with no clinical monitoring\n• A bariatric consult that never connects back to the employer plan" },
+      { num: "Slide 3", text: "The result?\n\nHigh spend. Low outcomes. Employees who cycle through interventions without lasting results." },
+      { num: "Slide 4", text: "Obesity is the most expensive chronic condition most benefits plans are managing without a strategy.\n\nCardiovascular disease. Type 2 diabetes. Joint deterioration. Sleep apnea.\n\nAll downstream from untreated obesity." },
+      { num: "Slide 5", text: "Fragmented care doesn't just waste money — it delays appropriate intervention.\n\nThe right treatment at the wrong time, without the right support, produces the wrong outcome." },
+      { num: "Slide 6", text: "Governed obesity care changes the equation:\n\n✓ Clinical oversight from day one\n✓ Pathway routing based on patient need\n✓ Longitudinal tracking — not episodic intervention\n\nThis is what Minerra was built to do." }
+    ],
+    caption: `Most obesity benefits programs are a collection of vendors — not a system of care.
+
+Employers are spending on GLP-1s, bariatric coverage, and wellness programs in parallel, with no clinical governance connecting them.
+
+The result: high utilization, poor adherence, and outcomes that don't justify the spend.
+
+Governed obesity care isn't just a better product. It's a better strategy.
+
+What does fragmented obesity care cost your organization? More than you think. 👇
+
+#ObesityCare #EmployeeBenefits #PopulationHealth #ChronicDiseaseManagement #ValueBasedCare #Minerra`,
+    hashtags: "#ObesityCare #EmployeeBenefits #PopulationHealth #ChronicDiseaseManagement #ValueBasedCare #Minerra"
+  },
+  {
+    date: "5",
+    dow: "Fri",
+    type: "promo",
+    format: "Static",
+    title: "Coverage is becoming standard. Governance is becoming the differentiator.",
+    audience: "Employers · Brokers",
+    headline: "Coverage is becoming standard.\nGovernance is becoming the differentiator.",
+    body: `More employers are adding obesity benefits. More carriers are covering GLP-1s. More employees are asking about bariatric surgery.
+
+Coverage has become table stakes.
+
+What separates the programs that deliver results from the ones that generate spend without outcomes?
+
+Clinical governance.
+
+Knowing which patients are appropriate for which interventions. Routing them to the right pathway at the right time. Monitoring adherence. Measuring results.
+
+Minerra doesn't just provide access — we provide governance.
+
+That's the differentiator your clients are looking for. ↗`,
+    caption: `The obesity benefits landscape is changing fast.
+
+But more coverage doesn't automatically mean better outcomes.
+
+Employers who are winning on obesity spend aren't just offering more — they're managing more deliberately.
+
+Clinical oversight. Pathway governance. Longitudinal accountability.
+
+The brokers and employers building the most defensible programs are asking a different question: not "do we have coverage?" but "do we have governance?"
+
+Minerra answers the second question.
+
+#ObesityBenefits #EmployerHealthcare #ClinicalGovernance #GLP1 #HealthcareBrokers #Minerra`,
+    hashtags: "#ObesityBenefits #EmployerHealthcare #ClinicalGovernance #GLP1 #HealthcareBrokers #Minerra"
+  },
+  {
+    date: "8",
+    dow: "Mon",
+    type: "edu",
+    format: "Carousel",
+    title: "Why 50–65% of GLP-1 users discontinue treatment",
+    audience: "Employers · Clinicians",
+    slides: [
+      { num: "Slide 1", text: "Why 50–65% of GLP-1 users discontinue treatment\n\nAnd what it means for your benefits program" },
+      { num: "Slide 2", text: "GLP-1 medications are clinically effective.\n\nFor patients who stay on them.\n\nStudies show 50–65% of patients discontinue within the first year." },
+      { num: "Slide 3", text: "Why do patients stop?\n\n• Side effects without clinical support to manage them\n• Cost and prior authorization barriers\n• No structured follow-up or monitoring protocol\n• Weight plateaus without reassessment\n• Absence of behavioral support" },
+      { num: "Slide 4", text: "Discontinuation isn't just a clinical problem.\n\nIt's a financial one.\n\nWhen patients stop GLP-1s, weight typically returns — along with the downstream costs of unmanaged obesity." },
+      { num: "Slide 5", text: "The missing piece isn't the medication.\n\nIt's the infrastructure around it.\n\n• Ongoing clinical monitoring\n• Proactive outreach at adherence risk points\n• Pathway reassessment when medication alone isn't sufficient" },
+      { num: "Slide 6", text: "Governed GLP-1 programs produce different outcomes.\n\nNot because the drug is different.\n\nBecause the support structure is.\n\nMinerra builds the infrastructure your GLP-1 benefit is missing." }
+    ],
+    caption: `GLP-1 medications work. But only for patients who stay on them.
+
+50–65% of patients discontinue within the first year. That's not a medication problem — it's a support infrastructure problem.
+
+Employers who cover GLP-1s without a governance layer around them are funding high-cost prescriptions that often don't deliver long-term ROI.
+
+The fix isn't less access to medication. It's more structure around it.
+
+Clinical monitoring. Behavioral support. Reassessment protocols. Proactive engagement.
+
+That's the difference between a GLP-1 benefit and a GLP-1 program.
+
+#GLP1 #ObesityMedicine #EmployeeBenefits #DrugAdherence #ObesityCare #Minerra`,
+    hashtags: "#GLP1 #ObesityMedicine #EmployeeBenefits #DrugAdherence #ObesityCare #Minerra"
+  },
+  {
+    date: "12",
+    dow: "Fri",
+    type: "promo",
+    format: "Static",
+    title: "Three pathways. One platform.",
+    audience: "Employers · Brokers",
+    headline: "Three pathways.\nOne platform.",
+    body: `Obesity care isn't one-size-fits-all.
+
+Some patients need structured lifestyle intervention. Some need medication. Some need surgery. Many need a combination — sequenced in the right clinical order.
+
+Minerra routes each patient to the appropriate pathway based on clinical need, not convenience or cost alone.
+
+Lifestyle. Medication. Surgery.
+
+Governed by one platform. Accountable to one set of outcomes.
+
+One conversation. One contract. One platform managing all three.
+
+That's Minerra. ↗`,
+    caption: `The most common failure mode in obesity benefits isn't lack of options.
+
+It's lack of coordination between them.
+
+Lifestyle programs that don't connect to medication pathways. GLP-1s prescribed without surgical consultation when surgery would be more appropriate. Bariatric programs that operate in isolation from the rest of the benefits stack.
+
+Minerra manages all three pathways — and governs the routing between them.
+
+Three pathways. One platform. One accountable program.
+
+Let's talk about what that looks like for your population.
+
+#ObesityTreatment #EmployerHealthcare #BariatricSurgery #GLP1 #ObesityMedicine #Minerra`,
+    hashtags: "#ObesityTreatment #EmployerHealthcare #BariatricSurgery #GLP1 #ObesityMedicine #Minerra"
+  },
+  {
+    date: "15",
+    dow: "Mon",
+    type: "edu",
+    format: "Carousel",
+    title: "Why bariatric surgery shouldn't be the last resort",
+    audience: "Surgeons · Clinicians",
+    slides: [
+      { num: "Slide 1", text: "Why is bariatric surgery still viewed as a last resort?\n\nFor appropriate patients, it shouldn't be." },
+      { num: "Slide 2", text: "Obesity is a chronic disease.\nNot a willpower problem.\n\nTreating it requires clinical intervention — not moralizing." },
+      { num: "Slide 3", text: "For appropriate patients, surgery can produce:\n\n• Significant, sustained weight reduction\n• Type 2 diabetes remission\n• Meaningful reduction in cardiovascular risk\n\nThe evidence base is robust." },
+      { num: "Slide 4", text: "The challenge?\n\nMost patients enter surgical pathways too late.\n\nAfter years of failed interventions. After avoidable comorbidities have developed. After the window for optimal outcomes has narrowed." },
+      { num: "Slide 5", text: "The real question isn't:\nSurgery or medication?\n\nThe question is:\nWhich intervention is clinically appropriate — and when?\n\nThat's a clinical governance question, not a benefits design question." },
+      { num: "Slide 6", text: "Governed obesity care includes all three pathways:\n\n✓ Lifestyle\n✓ Medication\n✓ Surgery\n\nNot as a hierarchy. As a coordinated clinical system where patients are routed to the right intervention at the right time.\n\nThis is where surgeons come in." }
+    ],
+    caption: `Bariatric surgery has an outcomes problem — not because the surgery doesn't work, but because patients arrive too late.
+
+For appropriately selected patients, metabolic surgery produces outcomes that no other obesity intervention can match: sustained weight loss, diabetes remission, reduction in cardiovascular risk.
+
+But "last resort" framing delays referrals. Delays referrals delay outcomes. Delayed outcomes mean more advanced disease, more complex patients, and harder surgical cases.
+
+The solution isn't more surgery. It's better governed care — where surgery is considered when it should be, not after everything else has failed.
+
+Surgeons are part of the solution from the start. Not the end of the line.
+
+#BariatricSurgery #MetabolicSurgery #ObesityMedicine #ObesityCare #PatientOutcomes #Minerra`,
+    hashtags: "#BariatricSurgery #MetabolicSurgery #ObesityMedicine #ObesityCare #PatientOutcomes #Minerra"
+  },
+  {
+    date: "19",
+    dow: "Fri",
+    type: "promo",
+    format: "Static",
+    title: "One patient. Three possible paths.",
+    audience: "Employers · Brokers",
+    headline: "One patient.\nThree possible paths.",
+    body: `A 42-year-old with a BMI of 38 and early-stage Type 2 diabetes enters your obesity program.
+
+Do they get lifestyle counseling?
+A GLP-1 prescription?
+A bariatric surgery referral?
+
+The answer depends on clinical factors that can't be determined by a benefits administrator or an algorithm alone.
+
+Minerra routes patients based on clinical need — using structured assessment, comorbidity data, and evidence-based pathway criteria.
+
+Lifestyle. Medication. Surgery. Each patient gets the right one.
+
+That's governance. That's Minerra. ↗`,
+    caption: `Not every patient with obesity needs the same intervention.
+
+But most obesity programs treat them like they do.
+
+Minerra's platform evaluates each patient individually — assessing clinical indicators, comorbidities, and prior treatment history to route them to the appropriate pathway.
+
+Some patients need lifestyle structure. Some need medication. Some need surgery. Some need a sequence of all three.
+
+The difference between a program that manages cost and one that improves outcomes is knowing which is which.
+
+One platform. Three pathways. Every patient, appropriately placed.
+
+#ObesityCare #ClinicalPathways #PopulationHealth #ObesityTreatment #Minerra`,
+    hashtags: "#ObesityCare #ClinicalPathways #PopulationHealth #ObesityTreatment #Minerra"
+  },
+  {
+    date: "22",
+    dow: "Mon",
+    type: "edu",
+    format: "Carousel",
+    title: "What risk stratification actually means in obesity care",
+    audience: "Clinicians · Employers",
+    slides: [
+      { num: "Slide 1", text: "What risk stratification actually means in obesity care\n\nBMI alone isn't a clinical strategy." },
+      { num: "Slide 2", text: "BMI is a starting point.\n\nIt tells you body mass relative to height.\n\nIt doesn't tell you:\n• Metabolic risk profile\n• Comorbidity burden\n• Intervention readiness\n• Appropriate pathway" },
+      { num: "Slide 3", text: "Two patients with identical BMIs can have radically different clinical profiles.\n\nOne may respond well to medication. The other may require surgical evaluation.\n\nRisk stratification surfaces that difference." },
+      { num: "Slide 4", text: "Meaningful risk stratification in obesity care includes:\n\n• Cardiometabolic risk markers\n• Presence and severity of comorbidities\n• Prior treatment history and outcomes\n• Behavioral and psychosocial factors\n• Intervention readiness assessment" },
+      { num: "Slide 5", text: "Why does this matter for employers?\n\nHigh-risk patients who aren't identified early become high-cost patients later.\n\nStratification enables proactive intervention — not reactive spend." },
+      { num: "Slide 6", text: "Governed obesity care starts with stratification.\n\nNot because it's a nice clinical feature.\n\nBecause it's the only way to route patients appropriately — and to measure whether the program is working.\n\nMinerra builds stratification into every patient journey." }
+    ],
+    caption: `Risk stratification is one of the most used — and least understood — terms in obesity care.
+
+It doesn't mean sorting patients by BMI. It means building a clinical picture complete enough to determine what kind of intervention is appropriate, and when.
+
+For employers, this matters because not all obese employees carry the same cost risk. Identifying and engaging high-risk patients early changes the cost trajectory.
+
+For clinicians, it means appropriate pathway selection — not defaulting to the most available intervention.
+
+This is the clinical infrastructure that separates governed obesity programs from fragmented ones.
+
+#RiskStratification #ObesityMedicine #PopulationHealth #ClinicalGovernance #CardiometabolicHealth #Minerra`,
+    hashtags: "#RiskStratification #ObesityMedicine #PopulationHealth #ClinicalGovernance #CardiometabolicHealth #Minerra"
+  },
+  {
+    date: "26",
+    dow: "Fri",
+    type: "promo",
+    format: "Static",
+    title: "Most vendors deliver services. Minerra delivers governance.",
+    audience: "Executives · Employers · Brokers",
+    headline: "Most vendors deliver services.\nMinerra delivers governance.",
+    body: `The obesity benefits market is crowded with point solutions.
+
+A GLP-1 management platform here. A bariatric navigation service there. A wellness program on the side.
+
+Each one delivers a service. None of them is accountable for the outcome.
+
+That's the gap Minerra was built to fill.
+
+Governance means clinical accountability across the full pathway — not just access to individual services. It means every patient is monitored. Every intervention is evaluated. Every program dollar is tied to clinical and financial outcomes.
+
+Services are purchased. Governance is how you manage a population.
+
+Minerra governs obesity care. End to end. ↗`,
+    caption: `There's no shortage of obesity benefit vendors.
+
+What's scarce is accountability.
+
+Point solutions are easy to procure and hard to evaluate. They optimize for their own metrics — not for your population's outcomes or your organization's total cost of care.
+
+Governance is different. Governance means clinical oversight that spans the entire patient journey — from initial assessment through ongoing intervention, pathway adjustment, and long-term outcome measurement.
+
+This is the standard that self-insured employers and sophisticated brokers are starting to demand.
+
+Not just services. Governance.
+
+That's what Minerra delivers.
+
+#EmployerHealthcare #HealthcareBenefits #ObesityGovernance #ValueBasedCare #HealthcareBrokers #Minerra`,
+    hashtags: "#EmployerHealthcare #HealthcareBenefits #ObesityGovernance #ValueBasedCare #HealthcareBrokers #Minerra"
+  },
+  {
+    date: "29",
+    dow: "Mon",
+    type: "edu",
+    format: "Carousel",
+    title: "The future of obesity care is integrated",
+    audience: "Surgeons · Physicians · Employers · Brokers",
+    slides: [
+      { num: "Slide 1", text: "The future of obesity care is integrated.\n\nNot because it's a trend — because the alternatives have already failed." },
+      { num: "Slide 2", text: "Lifestyle alone isn't enough.\n\nBehavioral intervention produces meaningful results for some patients.\n\nBut for patients with significant disease burden, lifestyle alone cannot close the gap." },
+      { num: "Slide 3", text: "Medication alone isn't enough.\n\n50–65% of GLP-1 users discontinue within a year.\n\nMedication without structure, monitoring, and clinical oversight produces episodic results — not sustained outcomes." },
+      { num: "Slide 4", text: "Surgery alone isn't enough.\n\nBariatric surgery produces the most durable outcomes for appropriate patients.\n\nBut without pre- and post-surgical behavioral and metabolic support, long-term results deteriorate." },
+      { num: "Slide 5", text: "Data alone isn't enough.\n\nAnalytics without clinical action are just reports.\n\nPopulation health data is only valuable when it changes what happens to patients." },
+      { num: "Slide 6", text: "Integrated care wins.\n\nBecause obesity is not a single clinical problem.\n\nIt requires lifestyle, medication, surgery, and data — governed together, sequenced appropriately, and accountable to outcomes.\n\nThis is Minerra." }
+    ],
+    caption: `The history of obesity treatment is a history of siloed interventions.
+
+Lifestyle programs that plateaued. Medications that worked until patients stopped taking them. Surgical programs that lacked post-operative continuity. Analytics platforms that produced reports but not results.
+
+Each intervention has evidence behind it. None of them, alone, has solved the problem.
+
+The answer isn't a better single intervention. It's a system that integrates all of them — governed by clinical logic, accountable to outcomes, and designed to route patients to the right care at the right time.
+
+This is the future of obesity care. And it's what Minerra is building.
+
+#IntegratedCare #ObesityMedicine #BariatricSurgery #GLP1 #PopulationHealth #Minerra`,
+    hashtags: "#IntegratedCare #ObesityMedicine #BariatricSurgery #GLP1 #PopulationHealth #Minerra"
+  }
+];
+
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  });
+}
+
+function buildCopyBtn(text) {
+  const btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'Copy';
+  btn.onclick = (e) => { e.stopPropagation(); copyText(text, btn); };
+  return btn;
+}
+
+const grid = document.getElementById('postsGrid');
+posts.forEach((post, i) => {
+  const card = document.createElement('div');
+  card.className = 'post-card';
+  
+  const typeLabel = post.type === 'edu' ? 'Educational' : 'Promotional';
+  const typeClass = post.type === 'edu' ? 'tag-edu' : 'tag-promo';
+  
+  const header = document.createElement('div');
+  header.className = 'post-header';
+  header.innerHTML = `
+    <div class="post-date-badge">
+      <span class="day">${post.date}</span>
+      <span class="dow">${post.dow}</span>
+    </div>
+    <div class="post-meta">
+      <div class="post-type-row">
+        <span class="tag ${typeClass}">${typeLabel}</span>
+        <span class="tag tag-format">${post.format}</span>
+      </div>
+      <div class="post-title">${post.title}</div>
+      <div class="post-audience">${post.audience}</div>
+    </div>
+    <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+  `;
+  
+  const body = document.createElement('div');
+  body.className = 'post-body';
+  const inner = document.createElement('div');
+  
+  if (post.slides) {
+    inner.className = 'body-inner full';
+    
+    const slidesSection = document.createElement('div');
+    const slideLabel = document.createElement('div');
+    slideLabel.className = 'section-label';
+    slideLabel.textContent = 'Carousel slides';
+    slidesSection.appendChild(slideLabel);
+    post.slides.forEach(s => {
+      const block = document.createElement('div');
+      block.className = 'slide-block';
+      block.innerHTML = `<div class="slide-num">${s.num}</div>${s.text.replace(/\n/g,'<br>')}`;
+      slidesSection.appendChild(block);
+    });
+    
+    const captionSection = document.createElement('div');
+    const capLabel = document.createElement('div');
+    capLabel.className = 'section-label';
+    capLabel.textContent = 'Post caption';
+    const capBox = document.createElement('div');
+    capBox.className = 'copy-box caption-box';
+    capBox.style.position = 'relative';
+    capBox.textContent = post.caption;
+    capBox.appendChild(buildCopyBtn(post.caption));
+    captionSection.appendChild(capLabel);
+    captionSection.appendChild(capBox);
+    
+    inner.appendChild(slidesSection);
+    inner.appendChild(captionSection);
+  } else {
+    inner.className = 'body-inner';
+    
+    const copySection = document.createElement('div');
+    const copyLabel = document.createElement('div');
+    copyLabel.className = 'section-label';
+    copyLabel.textContent = 'Post copy';
+    const copyBox = document.createElement('div');
+    copyBox.className = 'copy-box';
+    copyBox.style.position = 'relative';
+    const headlineEl = document.createElement('strong');
+    headlineEl.style.display = 'block';
+    headlineEl.style.marginBottom = '10px';
+    headlineEl.style.fontSize = '14px';
+    headlineEl.innerHTML = post.headline.replace(/\n/g,'<br>');
+    copyBox.appendChild(headlineEl);
+    const bodyEl = document.createElement('span');
+    bodyEl.innerHTML = post.body.replace(/\n/g,'<br>');
+    copyBox.appendChild(bodyEl);
+    copyBox.appendChild(buildCopyBtn(post.headline + '\n\n' + post.body));
+    copySection.appendChild(copyLabel);
+    copySection.appendChild(copyBox);
+    
+    const captionSection = document.createElement('div');
+    const capLabel = document.createElement('div');
+    capLabel.className = 'section-label';
+    capLabel.textContent = 'Caption';
+    const capBox = document.createElement('div');
+    capBox.className = 'copy-box caption-box';
+    capBox.style.position = 'relative';
+    capBox.textContent = post.caption;
+    capBox.appendChild(buildCopyBtn(post.caption));
+    captionSection.appendChild(capLabel);
+    captionSection.appendChild(capBox);
+    
+    inner.appendChild(copySection);
+    inner.appendChild(captionSection);
+  }
+  
+  body.appendChild(inner);
+  
+  header.onclick = () => {
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    header.querySelector('.chevron').classList.toggle('open', !isOpen);
+  };
+  
+  card.appendChild(header);
+  card.appendChild(body);
+  grid.appendChild(card);
+  
+  if (i === 0) {
+    body.classList.add('open');
+    header.querySelector('.chevron').classList.add('open');
+  }
+});
+</script>
